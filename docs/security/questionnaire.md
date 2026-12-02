@@ -4,10 +4,10 @@ Pre-answered to the questions a CAIQ-Lite / SIG-Lite review asks. The throughlin
 is architectural: crossbearing runs **read-only inside your own AWS account**,
 holds **no customer data**, and has **no backend or sub-processors** — so most
 data-risk questions are answered by what the product *cannot* do, not by vendor
-process maturity. Send this with the [SBOM](./sbom.md), the
+process maturity. Read it alongside the [SBOM](./sbom.md), the
 [read-only role](../../deploy/readonly-role/), the
 [data-flow](./data-flow.md), the [threat model](../threat-model.md), and the
-[runbook](../runbook.md) as onboarding artifacts.
+[runbook](../runbook.md).
 
 > Crossbearing has one maintainer; answers are honest about that. Where an
 > enterprise GRC program would point to a formal control, we point to the
@@ -69,7 +69,6 @@ process maturity. Send this with the [SBOM](./sbom.md), the
   (`ECDSA_SHA_256` by default); without it the package is emitted explicitly
   unsigned. Crossbearing never holds signing-key material — KMS performs the
   signature.
-  Crossbearing never holds signing-key material — KMS performs the signature.
 - **Key management?** Your KMS key, your key policy, your rotation. The engine calls
   only `kms:Sign`; it never exports, decrypts, or fetches key material.
 

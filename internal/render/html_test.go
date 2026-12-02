@@ -115,8 +115,8 @@ func TestHTML_Content(t *testing.T) {
 		"k8s-audit:delete:configmaps", // mismatch record side
 		"dynamodb delete-table",       // unrecorded claim
 		"— no corroborating record —", // unrecorded record side
-		"Get the offline verifier",
-		"https://github.com/crossbearing/verify",
+		"MIT-licensed offline verifier",
+		"github.com/crossbearing/verify",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("HTML missing %q", want)

@@ -11,9 +11,9 @@ way the product's findings are.
 1. **Evidence integrity** — a divergence report or Agent Evidence Package
    must be impossible to alter, reorder, truncate, or transplant without
    detection.
-2. **The read-only promise** — the engine runs inside customer accounts on
-   the strength of "it cannot mutate your infrastructure."
-3. **Customer record confidentiality** — CloudTrail events can contain
+2. **The read-only promise** — operators run the engine inside their own
+   accounts on the strength of "it cannot mutate your infrastructure."
+3. **Audit-record confidentiality** — CloudTrail events can contain
    credential material (AssumeRole responses carry session tokens).
 4. **Attribution honesty** — a binding must never claim more confidence
    than its evidence supports.
@@ -103,7 +103,7 @@ way the product's findings are.
 
 - **Read-only by architecture**: the engine calls
   `cloudtrail:LookupEvents`, `iam:GetRole`, and `kms:Sign` (only with
-  `--kms-key`). Nothing in the production call graph mutates customer
+  `--kms-key`). Nothing in the production call graph mutates the audited
   infrastructure.
 - **Supply chain is a product property**: go.sum holds only aws-sdk-go-v2
   modules (the cloudtrail, iam, kms and sts clients, the signin, sso and
