@@ -1,6 +1,6 @@
 // Command crossbearing is the evidence engine: read-only ingestion of
 // claim-side and record-side streams, the corroboration join, and Agent
-// Evidence Package emission. Runs in the customer's own AWS account.
+// Evidence Package emission. Runs in the operator's own AWS account.
 package main
 
 import (

@@ -113,10 +113,6 @@
       }
       .next h3 { font-family: var(--display); font-weight: 600; font-size: 17px; }
       .next p { color: var(--ink-700); margin-top: 8px; max-width: 64ch; }
-      .next .cta {
-        display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em;
-        background: var(--fix); color: white; padding: 9px 16px; text-decoration: none;
-      }
       .fine { margin-top: 30px; font-size: 12px; color: var(--ink-500); }
       .fine h4 { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-400); margin-bottom: 8px; }
       .fine ul { margin-left: 16px; }
@@ -314,16 +310,20 @@
       {{end}}
 
       <div class="next">
-        <h3>What this is, and what makes it continuous</h3>
+        <h3>What this is, and how to check it</h3>
         <p>
           This is a snapshot from a single window, produced from read-only access to logs you
-          already keep. The <strong>Agent Audit-Readiness engagement</strong> wires the
-          attribution conventions so it runs continuously, maps every finding to the controls
-          in your next audit (SOC&nbsp;2 CC6.1 / CC7.2 / CC8.1; ISO&nbsp;42001 Annex&nbsp;A
-          A.3.2 / A.6.2.8 / A.6.2.6), and seals it into an Agent Evidence Package your auditor
-          can verify without us: hash-chained, signed under your own KMS key.
+          already keep. With <span class="mono">--pack</span>, the engine also maps every
+          finding to the controls in your next audit (SOC&nbsp;2 CC6.1 / CC7.2 / CC8.1;
+          ISO&nbsp;42001 Annex&nbsp;A A.3.2 / A.6.2.8 / A.6.2.6) and seals the findings into an
+          Agent Evidence Package your auditor can verify without us: hash-chained, and signed
+          under your own KMS key when <span class="mono">--kms-key</span> is set.
         </p>
-        <a class="cta" href="mailto:hello@crossbearing.dev?subject=crossbearing%20attribution%20audit%20%E2%86%92%20engagement">Make it continuous →</a>
+        <p>
+          To check a package, run the MIT-licensed offline verifier from
+          <span class="mono">github.com/crossbearing/verify</span>. It runs without network access
+          and without contacting whoever produced the package.
+        </p>
       </div>
 
       <div class="fine">

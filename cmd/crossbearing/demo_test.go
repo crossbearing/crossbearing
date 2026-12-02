@@ -32,8 +32,8 @@ func fabParams(format string) reportParams {
 // TestDemo_DeterministicOutput pins the demo to its committed expected
 // output. It runs the exact offline pipeline demo/run.sh runs (no AWS
 // client), so the demo can never silently drift from the artifact in
-// demo/expected-output.txt — a sales-call demo that prints something
-// other than what the README promises is worse than no demo.
+// demo/expected-output.txt — a demo that prints something other than
+// what the README promises is worse than no demo.
 func TestDemo_DeterministicOutput(t *testing.T) {
 	want, err := os.ReadFile("../../demo/expected-output.txt")
 	if err != nil {

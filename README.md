@@ -8,8 +8,8 @@
 
 crossbearing is a read-only evidence engine, deployed in your own AWS account,
 that corroborates AI-agent activity against the records your infrastructure
-already keeps — CloudTrail, GitHub audit logs, Kubernetes audit logs, CI runner
-logs — and packages the result as auditor-ready, tamper-evident evidence
+already keeps — CloudTrail, GitHub audit logs, Kubernetes audit logs — and
+packages the result as auditor-ready, tamper-evident evidence
 anchored to your own KMS key.
 
 Nothing installs in the agent path. One read-only IAM role connects it.
@@ -22,7 +22,7 @@ _See it live at [crossbearing.dev](https://crossbearing.dev)._
 1. **Attribution** — every agent session bound to a named human identity, via
    verifiable conventions (STS SourceIdentity + session tags, GitHub app
    installation mapping, Kubernetes impersonation headers) that crossbearing
-   continuously checks are actually enforced.
+   checks are actually enforced.
 2. **The divergence report** — agent-claimed actions joined against
    cloud-recorded reality: what diverged, and which production-touching actions
    belong to no named human at all.
@@ -158,8 +158,13 @@ cmd/
 
 Dependencies are a product property: `aws-sdk-go-v2` (four services —
 `cloudtrail`, `iam`, `kms`, `sts`), `smithy`, and the Go standard library.
-Nothing else, and no test framework — the suite is stdlib `testing`. Buyers
-security-review the SBOM, so every addition is a product decision.
+Nothing else, and no test framework — the suite is stdlib `testing`. A security
+review reads the SBOM, so every addition is a product decision.
+
+## Author
+
+Built by Brandon Stokes ([@stxkxs](https://github.com/stxkxs)) in 2026. Contact:
+[stxkxs.dev](https://stxkxs.dev).
 
 ## License
 

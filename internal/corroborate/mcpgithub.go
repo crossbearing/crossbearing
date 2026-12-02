@@ -7,9 +7,9 @@ package corroborate
 //
 // Deliberately tiny and attested-only: a wrong entry corroborates a claim
 // against the wrong record, which is worse than no entry (fail closed —
-// an unmapped claim is simply not record-corroborable). The map grows
-// empirically as design-partner audit logs show which MCP tools produce
-// which audit actions.
+// an unmapped claim is simply not record-corroborable). An entry belongs
+// here only once a real audit log shows which audit action the MCP tool
+// produces.
 func MCPGitHubOperationMap() map[string][]string {
 	return map[string][]string{
 		"mcp:github:create_repository":     {"github-audit:repo.create"},

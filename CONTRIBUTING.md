@@ -10,14 +10,14 @@ This file is the short version of what a change has to clear.
 
 ## Ground rules
 
-**Read-only by architecture.** Nothing in this engine mutates customer
-infrastructure. The AWS surface is `cloudtrail:LookupEvents`, `iam:GetRole`,
+**Read-only by architecture.** Nothing in this engine mutates the infrastructure
+it audits. The AWS surface is `cloudtrail:LookupEvents`, `iam:GetRole`,
 and `kms:Sign` — the last only when `--kms-key` is passed. A change that adds a
 write capability is not a code review question, it is a product decision.
 
 **Dependencies are a product property.** `go.sum` is `aws-sdk-go-v2` (four
 services: cloudtrail, iam, kms, sts) plus `smithy` plus the standard library.
-Nothing else, and no testify — tests use stdlib `testing`. Buyers security-review
+Nothing else, and no testify — tests use stdlib `testing`. A security review reads
 the SBOM, and a dependency carrying only dead code is a question that review will
 ask. Adding one is a product decision, not a convenience. There are zero
 `k8s.io`, `sigs.k8s.io`, or `rackctl` imports, and that is permanent.
@@ -52,7 +52,7 @@ go test ./... -count=1 -race    # must stay green under -race
 
 CI additionally runs a fuzz smoke over the untrusted-input parsers, `govulncheck`,
 an SBOM regeneration, and `osv-scanner`. All hard-fail. If you touch a parser that
-reads a customer's log, it needs a fuzz target.
+reads an operator-supplied log, it needs a fuzz target.
 
 Live-validation tests are env-gated and skip by default (`CROSSBEARING_LIVE`,
 `CROSSBEARING_TRANSCRIPT`, `CROSSBEARING_K8S_AUDIT`, and friends). The suite is

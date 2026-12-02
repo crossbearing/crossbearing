@@ -1,7 +1,7 @@
 # Software Bill of Materials
 
-Crossbearing treats a **lean dependency tree as a product property**: buyers
-security-review the SBOM, so a short, single-vendor tree is a feature, not a
+Crossbearing treats a **lean dependency tree as a product property**: security
+reviewers read the SBOM, so a short, single-vendor tree is a feature, not a
 convenience. Adding any dependency is a deliberate product decision.
 
 - **Machine-readable:** [`sbom.cdx.json`](./sbom.cdx.json) — CycloneDX 1.6, generated
