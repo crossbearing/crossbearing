@@ -1,20 +1,21 @@
 # Agent-suspect scoping
 
-The `--agent-session-pattern` flag, section 01a of the HTML report, and the
-`AGENT-SUSPECT` block of the text report all come from one classifier,
-`attribute.AgentSuspect` in `internal/attribute/scope.go`. It runs after the join
-and labels the unattributed findings it can positively tie to an agent, so an
-auditor knows where to look first on an account where agent and human activity
-share principals. It never removes a finding and never names a human.
+Section 01a of the HTML report and the `AGENT-SUSPECT` block of the text report
+both come from one classifier, `attribute.AgentSuspect` in
+`internal/attribute/scope.go`, which the `--agent-session-pattern` flag feeds. It
+runs after the join and labels the unattributed findings it can positively tie to
+an agent, so an auditor knows where to look first on an account where agent and
+human activity share principals. It never removes a finding and never names a
+human.
 
 ## What it separates
 
 The join already drops most account noise. A record outside every agent session
 window that carries no SourceIdentity is out of scope (`corroborate.Join`), so
 service sessions that never overlap an agent window never become findings. An
-`Unattributed` finding is a record that falls inside an agent session window, is
-production-touching (per `--production-match`), carries no SourceIdentity, and
-belongs to a session bound to no human.
+`Unattributed` finding is a record that no claim matched, falls inside an agent
+session window, is production-touching (per `--production-match`), carries no
+SourceIdentity, and belongs to a session bound to no human.
 
 What the join cannot separate is activity on the same principal in the same
 window. An SSO cache hands the same role session to an engineer's terminal and to
@@ -62,8 +63,8 @@ index)` checks, in order:
    AWS service predefines, creates, and manages. This check runs first, so such a
    record is never promoted, even when its key or session name would match a
    positive signal.
-   AWS-service callers need no check of their own: they carry no assumed-role ARN,
-   so neither positive signal can match them.
+   AWS-service callers need no check of their own: they carry no access key and
+   no assumed-role ARN, so neither positive signal can match them.
 2. **Proven credential: suspect.** The record's access key is in
    `ScopeIndex.ProvenKeys`. Reason:
    `credential session proven to be the agent's by corroborated record <record-id>`.
@@ -98,8 +99,8 @@ action.
   Bedrock logs), never an STS session name, so the comparison cannot fire
   honestly. The operator-supplied pattern is the only session-name signal.
 - **A principal-type field.** `corroborate.Record` has no principal type.
-  AWS-service callers fall out of the positive signals through their empty role
-  name instead.
+  AWS-service callers fall out of the positive signals instead, because they
+  carry no access key and no assumed-role session name.
 - **User agent.** A user-agent string separates programmatic calls from console
   calls and nothing more (a human running the AWS CLI sends the same user agent
   as an agent running it), so it could only ever be a weak hint ranked below both
@@ -148,6 +149,6 @@ check remain in `N`; the report gives them no separate count.
 | `cmd/crossbearing/main.go` | the `--agent-session-pattern` flag; `runReportPipeline` builds the index after `Join` and `Bind`; `render` prints the text block |
 | `internal/render/html.go` | `SuspectFunc`, `RenderWith`, `BuildViewWith`, the `agent-suspect` stat cell |
 | `internal/render/report.html.tmpl` | section 01a |
-| `internal/attribute/scope_test.go` | `TestProvenKeys`, `TestProvenKeys_keyProvenByOneSessionOnly`, and `TestAgentSuspect`, which pins every branch and its reason string |
+| `internal/attribute/scope_test.go` | `TestProvenKeys`, `TestProvenKeys_keyProvenByOneSessionOnly`, and `TestAgentSuspect`, which covers each check, the service-linked check overriding both positive signals, and the evidence each positive reason names |
 | `internal/render/html_test.go` | `TestHTML_AgentSuspectTier`, `TestHTML_NoSuspectFuncIsInert` |
 | `cmd/crossbearing/demo_test.go` | `TestAWSDemo_DeterministicOutput`, which pins the demo's text output, `AGENT-SUSPECT` block included |
