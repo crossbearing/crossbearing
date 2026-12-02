@@ -17,7 +17,7 @@ Parameters:
   KmsSigningKeyArn:
     Type: String
     Default: ""
-    Description: Optional KMS key crossbearing signs the evidence package with (engagement only). Leave blank for the free audit, which never signs.
+    Description: Optional KMS key crossbearing signs the evidence package with. Leave blank and run without --kms-key for an explicitly unsigned package.
   RoleName:
     Type: String
     Default: crossbearing-readonly
@@ -58,7 +58,7 @@ Resources:
                 Effect: Allow
                 Action: iam:GetRole
                 Resource: !Sub "arn:aws:iam::${AWS::AccountId}:role/*"
-              # Engagement only: sign the evidence package with the one named key.
+              # Optional: sign the evidence package with the one named key.
               - !If
                 - Sign
                 - Sid: CrossbearingSignEvidence

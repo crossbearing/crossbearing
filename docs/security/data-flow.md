@@ -61,7 +61,7 @@ flowchart LR
   IAM principal that role trusts to assume it (with your external id).
 - **Trust is transferable.** Your auditor verifies the package with the separate,
   MIT-licensed, zero-dependency verifier — confirming the chain and signature
-  **without trusting crossbearing's build or remaining a crossbearing customer.**
+  **without trusting crossbearing's build or relying on crossbearing being reachable.**
 
 ## The boundaries, named
 

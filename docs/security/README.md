@@ -1,9 +1,9 @@
 # Crossbearing security review pack
 
-Everything a buyer's security team needs to clear crossbearing — assembled so the
-review is an **onboarding step, not a deal gate**. The whole pack rests on one
-architectural fact: crossbearing is **read-only, runs inside your own account,
-holds no customer data, and has no backend or sub-processors.**
+Everything a security team needs to review crossbearing before running it. The
+whole pack rests on one architectural fact: crossbearing is **read-only, runs
+inside your own account, holds no customer data, and has no backend or
+sub-processors.**
 
 | Artifact | What it answers |
 |---|---|

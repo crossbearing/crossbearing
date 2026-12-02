@@ -1,8 +1,8 @@
 # Design spec — agent-suspect scoping + two-tier attribution report
 
-**Status:** design, not yet built. This is the single engine task that makes the
-AWS attribution audit safe and legible on a noisy *real customer* account — the
-MLP-launch gate (see `~/codes/crossbearing/go-to-market/mlp-definition.md`).
+**Status:** implemented in `internal/attribute/scope.go`, the report's 01a section and
+the `--agent-session-pattern` flag. The design makes the AWS attribution audit safe
+and legible on a noisy real account.
 
 > This spec is the **revised** design: it was produced by a grounding pass over
 > `internal/{attribute,corroborate,ingest/cloudtrail,render}` + `cmd/crossbearing`,
@@ -218,7 +218,7 @@ claimed. Recorded so the reasoning isn't lost:
   SSO+CLI human action is flagged honestly (it *is* a non-console call) without
   claiming it's the agent.
 - **`--agent-session-pattern`:** substring (matches the existing `--principal` /
-  `--production-match` convention) unless a partner needs regex.
+  `--production-match` convention) unless real session names need regex.
 - **Text `--tier` suppression flag:** default to always-show-both (honesty
   default); a terse operator view is separate, later work and must never be the
   default.

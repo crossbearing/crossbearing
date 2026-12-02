@@ -11,9 +11,9 @@ import "strings"
 // fully-qualified RPC names like google.iam.admin.v1.CreateServiceAccount;
 // some carry version prefixes). So this is an attested-only seed, fail
 // closed on everything unmapped — a wrong mapping corroborates against the
-// wrong record, which is worse than no mapping. The table grows from real
-// partner audit logs where the exact methodName strings are observed; the
-// entries here are the ones whose methodNames are stable and verified.
+// wrong record, which is worse than no mapping. An entry belongs here only
+// once a real audit log shows its exact methodName; the entries here are the
+// ones whose methodNames are stable and verified.
 func GcloudRecordOps(command string) []string {
 	var ops []string
 	for _, seg := range shellCommands(command) {

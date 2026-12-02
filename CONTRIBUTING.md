@@ -17,7 +17,7 @@ write capability is not a code review question, it is a product decision.
 
 **Dependencies are a product property.** `go.sum` is `aws-sdk-go-v2` (four
 services: cloudtrail, iam, kms, sts) plus `smithy` plus the standard library.
-Nothing else, and no testify — tests use stdlib `testing`. Buyers security-review
+Nothing else, and no testify — tests use stdlib `testing`. A security review reads
 the SBOM, and a dependency carrying only dead code is a question that review will
 ask. Adding one is a product decision, not a convenience. There are zero
 `k8s.io`, `sigs.k8s.io`, or `rackctl` imports, and that is permanent.

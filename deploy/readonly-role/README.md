@@ -12,7 +12,7 @@ nothing more. Pick your format, deploy, and hand back the role ARN + external id
 |---|---|---|
 | `cloudtrail:LookupEvents` | `*` (not scopable) | Read the management-event history the corroboration join runs against |
 | `iam:GetRole` | roles in this account | Read a role's **trust policy** to check identity conventions (no credentials, no secrets) |
-| `kms:Sign` *(optional)* | one named key ARN | Sign the Agent Evidence Package with **your** key — an engagement step; the free audit omits it |
+| `kms:Sign` *(optional)* | one named key ARN | Sign the Agent Evidence Package with **your** key; without `--kms-key` the package is explicitly unsigned |
 
 These are the **only** AWS operations the `crossbearing report` binary invokes in
 your account. Every one is read-only; **none can create, modify, or delete any

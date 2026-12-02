@@ -9,7 +9,7 @@ process maturity. Send this with the [SBOM](./sbom.md), the
 [data-flow](./data-flow.md), the [threat model](../threat-model.md), and the
 [runbook](../runbook.md) as onboarding artifacts.
 
-> Crossbearing is an early-stage vendor; answers are honest about that. Where an
+> Crossbearing has one maintainer; answers are honest about that. Where an
 > enterprise GRC program would point to a formal control, we point to the
 > architecture that removes the risk the control mitigates.
 
@@ -123,13 +123,14 @@ process maturity. Send this with the [SBOM](./sbom.md), the
 - **Availability dependency?** None on crossbearing — the engine is a binary you run;
   there is no service whose outage affects you. The emitted evidence remains
   verifiable offline by the independent MIT verifier even if crossbearing disappears.
-- **Incident notification?** As an early-stage vendor we commit to prompt, direct
-  notification of any issue affecting an engagement; the architecture means such an
+- **Incident notification?** Security issues are handled under the org
+  [security policy](https://github.com/crossbearing/.github/blob/main/SECURITY.md),
+  whose timelines are honest rather than contractual; the architecture means such an
   issue cannot involve loss of your data.
 
 ## 9. Compliance & assurance
 
-- **Vendor certifications?** None yet (early-stage) — stated plainly. The
+- **Vendor certifications?** None — stated plainly. The
   compensating story is architectural (read-only, in-account, no data custody, no
   sub-processors) plus a published [threat model](../threat-model.md) and this pack.
 - **What it produces for *your* compliance:** the Agent Evidence Package maps to
@@ -137,8 +138,8 @@ process maturity. Send this with the [SBOM](./sbom.md), the
   A.6.2.6), and is independently verifiable with the MIT-licensed verifier at
   github.com/crossbearing/verify — see the [runbook](../runbook.md#verifying-an-evidence-package).
 - **Threat model / pen test?** A code-cited STRIDE [threat model](../threat-model.md)
-  is published with residual risks; a third-party review is welcomed as part of the
-  design-partner engagement (the engagement *is* the security review).
+  is published with residual risks, and the source is available for your own or a
+  third-party review.
 
 ---
 *Questions this pack doesn't cover? They're usually answered the same way: the

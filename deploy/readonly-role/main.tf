@@ -9,8 +9,8 @@
 # What each permission is for:
 #   cloudtrail:LookupEvents  — read the management-event history the join runs against
 #   iam:GetRole              — read a role's trust policy to check identity conventions
-#   kms:Sign (optional)      — sign the Agent Evidence Package with YOUR key; the
-#                              free attribution audit does not sign, so leave it unset
+#   kms:Sign (optional)      — sign the Agent Evidence Package with YOUR key; leave
+#                              it unset and run without --kms-key for an unsigned package
 
 terraform {
   required_providers {
@@ -36,7 +36,7 @@ variable "external_id" {
 }
 
 variable "kms_signing_key_arn" {
-  description = "Optional: the KMS key crossbearing signs the Agent Evidence Package with (an engagement step). Empty grants no KMS permission — the free audit never signs."
+  description = "Optional: the KMS key crossbearing signs the Agent Evidence Package with. Empty grants no KMS permission; run without --kms-key and the package is explicitly unsigned."
   type        = string
   default     = ""
 }
@@ -87,7 +87,7 @@ data "aws_iam_policy_document" "readonly" {
     resources = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/*"]
   }
 
-  # Engagement only: sign the evidence package with the one named key.
+  # Optional: sign the evidence package with the one named key.
   dynamic "statement" {
     for_each = var.kms_signing_key_arn == "" ? [] : [1]
     content {

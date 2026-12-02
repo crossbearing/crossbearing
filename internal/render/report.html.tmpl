@@ -314,16 +314,16 @@
       {{end}}
 
       <div class="next">
-        <h3>What this is, and what makes it continuous</h3>
+        <h3>What this is, and how to check it</h3>
         <p>
           This is a snapshot from a single window, produced from read-only access to logs you
-          already keep. The <strong>Agent Audit-Readiness engagement</strong> wires the
-          attribution conventions so it runs continuously, maps every finding to the controls
-          in your next audit (SOC&nbsp;2 CC6.1 / CC7.2 / CC8.1; ISO&nbsp;42001 Annex&nbsp;A
-          A.3.2 / A.6.2.8 / A.6.2.6), and seals it into an Agent Evidence Package your auditor
-          can verify without us: hash-chained, signed under your own KMS key.
+          already keep. With --pack, the engine also maps every finding to the controls in your
+          next audit (SOC&nbsp;2 CC6.1 / CC7.2 / CC8.1; ISO&nbsp;42001 Annex&nbsp;A
+          A.3.2 / A.6.2.8 / A.6.2.6) and seals the findings into an Agent Evidence Package your
+          auditor can verify without us: hash-chained, and signed under your own KMS key when
+          --kms-key is set.
         </p>
-        <a class="cta" href="mailto:hello@crossbearing.dev?subject=crossbearing%20attribution%20audit%20%E2%86%92%20engagement">Make it continuous →</a>
+        <a class="cta" href="https://github.com/crossbearing/verify">Get the offline verifier →</a>
       </div>
 
       <div class="fine">
