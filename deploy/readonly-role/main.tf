@@ -1,10 +1,13 @@
 # Crossbearing read-only audit role.
 #
-# Grants ONLY the actions the `crossbearing report` binary invokes in your
-# account — every one read-only, none capable of mutating infrastructure.
-# Crossbearing assumes this role cross-account, gated by an external id you
-# choose. Deploy with `terraform apply`, hand crossbearing the output role ARN
-# and your external id, and revoke any time by deleting the role.
+# Grants ONLY the actions the `crossbearing report` binary invokes in the
+# audited account — every one read-only, none capable of mutating
+# infrastructure. The principal that runs crossbearing (your own IAM role or
+# user, typically in a separate audit or tooling account) assumes this role
+# cross-account, gated by an external id you choose, and crossbearing makes its
+# reads with the resulting session credentials. Deploy with `terraform apply`,
+# point that principal's profile or CI job at the output role ARN and your
+# external id, and revoke any time by deleting the role.
 #
 # What each permission is for:
 #   cloudtrail:LookupEvents  — read the management-event history the join runs against
@@ -22,12 +25,12 @@ terraform {
 }
 
 variable "crossbearing_principal_arn" {
-  description = "The crossbearing IAM principal permitted to assume this role (crossbearing provides this)."
+  description = "ARN of the IAM role or user that runs crossbearing and may assume this role, typically in a separate audit or tooling account."
   type        = string
 }
 
 variable "external_id" {
-  description = "A shared secret presented on every AssumeRole. You choose it; share it with crossbearing out of band. Prevents the confused-deputy problem."
+  description = "Value the principal must present as the external id on every AssumeRole. You choose it and keep it in the assuming side's configuration (the profile's external_id key, or the CI secret passed to --external-id)."
   type        = string
   validation {
     condition     = length(var.external_id) >= 16
@@ -49,8 +52,8 @@ variable "role_name" {
 
 data "aws_caller_identity" "current" {}
 
-# Trust policy: only the named crossbearing principal, and only when it presents
-# the external id. No wildcard principals.
+# Trust policy: only the principal that runs crossbearing, and only when it
+# presents the external id. No wildcard principals.
 data "aws_iam_policy_document" "trust" {
   statement {
     sid     = "AssumeWithExternalId"
@@ -101,11 +104,11 @@ data "aws_iam_policy_document" "readonly" {
 
 resource "aws_iam_role" "crossbearing_readonly" {
   name                 = var.role_name
-  description          = "Read-only audit access for crossbearing (agent attribution). No mutation; no data leaves the account."
+  description          = "Read-only audit access for crossbearing (agent attribution). No write, create or delete permission of any kind."
   assume_role_policy   = data.aws_iam_policy_document.trust.json
   max_session_duration = 3600
   tags = {
-    Vendor  = "crossbearing"
+    Tool    = "crossbearing"
     Purpose = "agent-attribution-audit"
     Access  = "read-only"
   }
@@ -118,6 +121,6 @@ resource "aws_iam_role_policy" "crossbearing_readonly" {
 }
 
 output "role_arn" {
-  description = "Hand this ARN (and your external id) to crossbearing."
+  description = "ARN the principal that runs crossbearing assumes, with the external id, before running crossbearing report."
   value       = aws_iam_role.crossbearing_readonly.arn
 }
