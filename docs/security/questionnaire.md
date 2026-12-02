@@ -41,8 +41,9 @@ alongside the [SBOM](./sbom.md), the
   path you choose.
 - **PII?** The engine processes identity strings that already exist in your logs
   (IAM ARNs, usernames, the human a session is attributed to). It does not collect,
-  enrich, or transmit them anywhere; they appear only in the report and evidence
-  package the run writes.
+  enrich, or transmit them anywhere; they appear only in what the run writes on
+  the machine that runs it: the report, the evidence package, and warnings on
+  stderr (a role the convention check could not read is named there).
 - **Data in transit?** Only between the binary and AWS service endpoints, over
   **TLS** (AWS SDK default). No other network egress.
 
@@ -61,8 +62,10 @@ alongside the [SBOM](./sbom.md), the
   `kms:Sign` on one key you name, only if you opt into signing. **No write, create,
   delete, or object-read permission of any kind.**
 - **Standing access?** No. Sessions last at most one hour (the role's
-  `MaxSessionDuration`); delete the role, or remove your principal from its trust
-  policy, to revoke. Access is read-only by architecture, not just by policy.
+  `MaxSessionDuration`). Deleting the role revokes access, sessions already
+  issued included; removing your principal from its trust policy stops new
+  sessions, and one already issued lasts until it expires. Access is read-only by
+  architecture, not just by policy.
 - **Least privilege?** The granted actions are exactly the AWS calls the `crossbearing
   report` binary invokes (`cloudtrail:LookupEvents`, `iam:GetRole`, and `kms:Sign` only
   when signing) — there is no broader surface to grant for.
@@ -119,9 +122,10 @@ alongside the [SBOM](./sbom.md), the
 - **Authentication?** The engine has no auth system of its own — it uses **your**
   AWS IAM. It stores no credentials; it resolves them from the standard AWS chain
   at run time.
-- **Audit of the engine's own actions?** Every AWS call the engine makes in the
-  audited account is a CloudTrail management event recorded under the read-only
-  role's session — you can audit crossbearing with crossbearing.
+- **Audit of the engine's own actions?** Every read and signing call the engine
+  makes is a CloudTrail management event recorded under the read-only role's
+  session — you can audit crossbearing with crossbearing. The `AssumeRole` call
+  that opens the session is recorded under your principal.
 - **Application logging?** Stdlib `slog`, to stderr; no log shipping anywhere.
 
 ## 8. Resilience, incident response & business continuity
@@ -129,11 +133,14 @@ alongside the [SBOM](./sbom.md), the
 - **Blast radius of a compromise on the crossbearing side?** There is no
   crossbearing-side service, credential, or datastore in the data path: the
   project holds none of your data and no access to your account, so a compromise
-  of the project's own infrastructure exposes neither. The binary runs only with
-  the credentials you give it, so code running as crossbearing can read CloudTrail
-  and role trust policies and sign with the one key you named, and cannot create,
-  modify, or delete anything in your account. Section 6 covers the controls on the
-  code itself.
+  of the project's own infrastructure exposes neither. Code running as
+  crossbearing acts with whatever credentials its environment provides. Given only
+  the read-only role's session credentials, it can read CloudTrail and role trust
+  policies and sign with the one key you named, and cannot create, modify, or
+  delete anything in your account. Run under
+  an assume-role profile, the process can also reach the source profile's
+  credentials, so it is bounded by that principal's permissions instead. Section 6
+  covers the controls on the code itself.
 - **Availability dependency?** None on crossbearing — the engine is a binary you run;
   there is no service whose outage affects you. The emitted evidence is verifiable
   offline by the independent MIT-licensed verifier, with no dependency on the

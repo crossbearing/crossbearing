@@ -26,8 +26,8 @@ your data and has no backend or sub-processors.**
   third-party code is the AWS SDK (Apache-2.0), scanned by `govulncheck` every build.
 - **Independently verifiable.** A separate MIT-licensed, zero-dependency verifier
   checks the evidence offline, with no dependency on the engine that produced it.
-- **Auditable with itself.** Every AWS call the engine makes is recorded in your
-  own CloudTrail, under the read-only role's session.
+- **Auditable with itself.** Every read and signing call the engine makes is
+  recorded in your own CloudTrail, under the read-only role's session.
 
 Questions the pack does not cover usually resolve the same way: read-only, run in
 your environment, no data held. The source is available to check each claim

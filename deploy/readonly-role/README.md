@@ -24,8 +24,8 @@ that principal's assumed-role credentials.
 | `iam:GetRole` | roles in this account | Read a role's **trust policy** to check identity conventions (no credentials, no secrets) |
 | `kms:Sign` *(optional)* | one named key ARN | Sign the Agent Evidence Package with **your** key; without `--kms-key` the package is explicitly unsigned |
 
-These are the **only** AWS operations the `crossbearing report` binary invokes in
-the audited account. None of them can create, modify, or delete a resource. The
+These are the **only** AWS operations the `crossbearing report` binary makes with
+the role's credentials. None of them can create, modify, or delete a resource. The
 role is read-only *by architecture*, not just by policy — see
 [`../../docs/security/`](../../docs/security/).
 
@@ -35,7 +35,10 @@ crossbearing has no AWS principal of its own and no flag that assumes a role.
 The CLI resolves credentials from the standard AWS SDK chain (`AWS_PROFILE`,
 `AWS_ACCESS_KEY_ID` and related environment variables, IRSA / web identity,
 instance or container credentials) and makes its reads with whatever that chain
-returns. The role is assumed before crossbearing starts, by a principal you own.
+returns. The role is assumed with the credentials of a principal you own: by the
+AWS CLI before crossbearing starts, as in the CI example below, or by the SDK's
+credential chain inside the run when `AWS_PROFILE` names an assume-role profile,
+as in the workstation example.
 
 `crossbearing_principal_arn` (Terraform) / `CrossbearingPrincipalArn`
 (CloudFormation) is that principal: the IAM role or user that runs crossbearing.
@@ -79,7 +82,7 @@ AWS_PROFILE=crossbearing-audit crossbearing report \
 If `audit-tooling` is an SSO profile, run `aws sso login --profile audit-tooling`
 first. crossbearing takes its region from `--region` (default: `AWS_REGION`),
 not from the profile. `role_session_name` puts `crossbearing` in the session
-name of every call the run makes, so its own reads are easy to pick out in
+name of every read the run makes, so its own reads are easy to pick out in
 CloudTrail.
 
 ### From CI: export the assumed-role credentials
@@ -87,8 +90,8 @@ CloudTrail.
 A job running as the named principal assumes the role and exports the session
 credentials for crossbearing:
 
-```sh
-# EXTERNAL_ID comes from a CI secret.
+```bash
+# EXTERNAL_ID comes from a CI secret. `< <(…)` is bash process substitution.
 read -r AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN < <(
   aws sts assume-role \
     --role-arn arn:aws:iam::111122223333:role/crossbearing-readonly \
@@ -121,8 +124,11 @@ crossbearing would run as the CI role instead of the read-only role.
   matters when that principal is shared, such as a CI role several pipelines run
   as. AWS documents the condition under
   [confused-deputy prevention](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html).
-- **One-hour sessions** (`MaxSessionDuration` 3600). Delete the role, or remove
-  the principal from its trust policy, to revoke access.
+- **One-hour sessions** (`MaxSessionDuration` 3600). Delete the role to revoke
+  access, sessions already issued included: AWS evaluates a session's
+  permissions on every call, and a deleted role has none. Removing the principal
+  from the trust policy only stops new `AssumeRole` calls; a session already
+  issued keeps working until it expires.
 - **Deploying twice?** Pass a distinct `role_name` (Terraform) / `RoleName` (CloudFormation)
   per deployment — the role and its inline policy both derive their names from it,
   so two stacks won't collide.
