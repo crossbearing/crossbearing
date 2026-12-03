@@ -121,6 +121,6 @@ resource "aws_iam_role_policy" "crossbearing_readonly" {
 }
 
 output "role_arn" {
-  description = "ARN the principal that runs crossbearing assumes, with the external id, before running crossbearing report."
+  description = "ARN of the read-only role, which the principal that runs crossbearing assumes with the external id. \"Who assumes the role\" in deploy/readonly-role/README.md covers the assume-role profile and AWS CLI setups and when each applies."
   value       = aws_iam_role.crossbearing_readonly.arn
 }

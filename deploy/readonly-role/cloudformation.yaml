@@ -73,5 +73,5 @@ Resources:
 
 Outputs:
   RoleArn:
-    Description: ARN the principal that runs crossbearing assumes, with the external id, before running crossbearing report.
+    Description: ARN of the read-only role, which the principal that runs crossbearing assumes with the external id. "Who assumes the role" in deploy/readonly-role/README.md covers the assume-role profile and AWS CLI setups and when each applies.
     Value: !GetAtt CrossbearingReadonlyRole.Arn
