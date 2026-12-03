@@ -3,10 +3,11 @@
 // a Claude Code session transcript or a Bedrock model-invocation log, carry
 // the agent's own account of its actions and are inherently self-reported;
 // record-side streams, such as CloudTrail, the GitHub org audit log or the
-// Kubernetes audit log, are the ground truth the platform keeps anyway. The
-// ingesters under internal/ingest translate the streams the engine reads into
-// this vocabulary. A divergence between the two — in either direction —
-// is the finding everything else in the product packages.
+// Kubernetes audit log, are the ground truth the platform keeps anyway. A
+// divergence between the two — in either direction — is the finding
+// everything else in the product packages. The ingesters under
+// internal/ingest turn claim-side streams into Claims, record-side streams
+// into Records, and both into Sessions.
 package corroborate
 
 import "time"
@@ -41,7 +42,12 @@ const (
 // human and the window the join correlates over.
 type Session struct {
 	ID string
-	// Agent names the acting tool ("claude-code", "cursor", "ci:github-actions").
+	// Agent names the actor the session belongs to. Claim-side ingesters
+	// stamp the tool ("claude-code", or "bedrock" unless
+	// bedrock.Options.Agent overrides it); record-side ingesters stamp the
+	// principal the audit stream records, except CloudTrail, which stamps the
+	// role session name from an assumed-role principal ARN and leaves Agent
+	// empty for any other principal.
 	Agent string
 	// Human is the named identity this session is bound to; empty until
 	// attribution succeeds. Unattributed sessions that touch production are
