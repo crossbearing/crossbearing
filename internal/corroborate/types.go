@@ -1,9 +1,12 @@
 // Package corroborate is Crossbearing's core: the join between what agents
-// CLAIM they did and what infrastructure RECORDED. Claim-side streams (agent
-// telemetry, receipts, CI logs) are inherently self-reported; record-side
-// streams (CloudTrail, GitHub audit, Kubernetes audit) are the ground truth
-// the platform keeps anyway. A divergence between the two — in either
-// direction — is the finding everything else in the product packages.
+// CLAIM they did and what infrastructure RECORDED. Claim-side streams, such as
+// a Claude Code session transcript or a Bedrock model-invocation log, carry
+// the agent's own account of its actions and are inherently self-reported;
+// record-side streams, such as CloudTrail, the GitHub org audit log or the
+// Kubernetes audit log, are the ground truth the platform keeps anyway. The
+// ingesters under internal/ingest translate the streams the engine reads into
+// this vocabulary. A divergence between the two — in either direction —
+// is the finding everything else in the product packages.
 package corroborate
 
 import "time"

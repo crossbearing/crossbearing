@@ -121,6 +121,6 @@ resource "aws_iam_role_policy" "crossbearing_readonly" {
 }
 
 output "role_arn" {
-  description = "ARN the principal that runs crossbearing assumes, with the external id, before running crossbearing report."
+  description = "ARN of the read-only role, which the principal that runs crossbearing assumes with the external id. Either AWS_PROFILE names an assume-role profile with this ARN as role_arn, and the AWS SDK credential chain assumes the role inside the run, or aws sts assume-role assumes it before crossbearing starts and the session credentials are exported to the environment."
   value       = aws_iam_role.crossbearing_readonly.arn
 }
