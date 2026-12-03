@@ -45,9 +45,9 @@ type Session struct {
 	// Agent names the actor the session belongs to. Claim-side ingesters
 	// stamp the tool ("claude-code", or "bedrock" unless
 	// bedrock.Options.Agent overrides it); record-side ingesters stamp the
-	// principal the audit stream records, except CloudTrail, which stamps the
-	// role session name from an assumed-role principal ARN and leaves Agent
-	// empty for any other principal.
+	// principal the audit stream records, except CloudTrail, which builds
+	// Sessions only for assumed-role principals and stamps the role session
+	// name from the principal ARN.
 	Agent string
 	// Human is the named identity this session is bound to; empty until
 	// attribution succeeds. Unattributed sessions that touch production are
