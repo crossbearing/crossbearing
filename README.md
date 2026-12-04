@@ -163,7 +163,7 @@ review reads the SBOM, so every addition is a product decision.
 
 ## Author
 
-Built by Brandon Stokes ([@stxkxs](https://github.com/stxkxs)) in 2026. Contact:
+Built by [@stxkxs](https://github.com/stxkxs) in 2026. Contact:
 [stxkxs.dev](https://stxkxs.dev).
 
 ## License
