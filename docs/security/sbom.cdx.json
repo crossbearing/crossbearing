@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:cd429537-841d-4ced-b92c-da7e23de74e5",
+  "serialNumber": "urn:uuid:c28a1af2-eab3-47e7-a069-459c2e53a36e",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-11T20:09:01Z",
+    "timestamp": "2026-12-30T17:36:19Z",
     "tools": [
       {
         "vendor": "CycloneDX",
@@ -14,23 +14,23 @@
         "hashes": [
           {
             "alg": "MD5",
-            "content": "ac0f599bf2f4e0d6fa0371bd4d16c2c7"
+            "content": "4f5ac841298b1aeb5a655a1bbd9a43c8"
           },
           {
             "alg": "SHA-1",
-            "content": "56d52b40e5bb272a3af2c09f39684e63150ba81d"
+            "content": "fc792ac9d28847a2af297fb85ce83e070e29b7d3"
           },
           {
             "alg": "SHA-256",
-            "content": "f8a4d02caa824e2cb6d871a48dd5bc31d3aa95cff785f36433ca960e5122ad68"
+            "content": "7bff7babacaa81d79febc0a5da099138d0bf43cb0bd6325ec8dda07dcf80e2cf"
           },
           {
             "alg": "SHA-384",
-            "content": "4cb22054aae2f707e9d33a6a4b3a3a7d1375e44d0975c1135622fb634472bba54d9e62eacdded590d521e593961d62f6"
+            "content": "d4b90ce13c2b4a0e0afad8e2e601bd568e428c9f3296e86ac80e82b712024ee80764af3ef4479c4a63dd10adaae78777"
           },
           {
             "alg": "SHA-512",
-            "content": "e9fefb9ae1466858ed90d349158331ac0ab377e845f0d3802850e06c1cc52b78b2569f1e7f885c88e755ef79cbaa8e83fdb2b28e07fd2b782c66db7b1d908b02"
+            "content": "48c1b60c821508a6117c2af52ef5b381074a21ddfa8b4ce4654f3805c41e91e8bcf0768aece40511d431a19132afb3b295fb410717876d2c011cd8b1ac8e8aa9"
           }
         ],
         "externalReferences": [
@@ -46,11 +46,11 @@
       }
     ],
     "component": {
-      "bom-ref": "pkg:golang/github.com/crossbearing/crossbearing@v0.0.0-20261111050550-ec33083e8e96?type=module#cmd/crossbearing",
+      "bom-ref": "pkg:golang/github.com/crossbearing/crossbearing@v0.0.0-20261214215859-a090bf4cf49d?type=module#cmd/crossbearing",
       "type": "application",
       "name": "github.com/crossbearing/crossbearing",
-      "version": "v0.0.0-20261111050550-ec33083e8e96",
-      "purl": "pkg:golang/github.com/crossbearing/crossbearing@v0.0.0-20261111050550-ec33083e8e96?goarch=arm64&goos=darwin&type=module#cmd/crossbearing",
+      "version": "v0.0.0-20261214215859-a090bf4cf49d",
+      "purl": "pkg:golang/github.com/crossbearing/crossbearing@v0.0.0-20261214215859-a090bf4cf49d?goarch=arm64&goos=darwin&type=module#cmd/crossbearing",
       "externalReferences": [
         {
           "url": "https://github.com/crossbearing/crossbearing",
@@ -72,7 +72,7 @@
         },
         {
           "name": "cdx:gomod:build:env:GOVERSION",
-          "value": "go1.27.4"
+          "value": "go1.27.5"
         }
       ],
       "evidence": {
@@ -95,18 +95,18 @@
   },
   "components": [
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2",
-      "version": "v1.47.8",
+      "version": "v1.51.2",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7ee0a5a3b527f818b41034e74883d6c5512825ccdefb0906ccd038568de345c4"
+          "content": "a9cb45823fbdce4ad37023aa1e6e5996b5d3a325572cf518176b8548ee1919f6"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2",
@@ -131,18 +131,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@v1.33.16?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@v1.34.3?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/config",
-      "version": "v1.33.16",
+      "version": "v1.34.3",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7ca46cbbd3e3d883c81f34dc51d581ec91d8df8abdfb85c4182cbb59f65a2d5e"
+          "content": "2be7370bd07d888e7c841f371a5bc2d996e83f392fb73a6e832d39ec33a8353f"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@v1.33.16?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@v1.34.3?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/config",
@@ -167,18 +167,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@v1.20.16?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@v1.22.3?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/credentials",
-      "version": "v1.20.16",
+      "version": "v1.22.3",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "72a4564d8e1f71cb491aa65e74c0b52a1bb887656c81138350e219c27dfd9f76"
+          "content": "2a73014cf114154bc737b33e53cd97b5dd5ad30938955855194ed41ad5bdffc2"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@v1.20.16?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@v1.22.3?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/credentials",
@@ -203,18 +203,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.8?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.17?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
-      "version": "v1.20.8",
+      "version": "v1.20.17",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d5b0a8f7f71fedd95395bad99f3ee0d41922ef66f9b617eecc56428dd5827d59"
+          "content": "0bc2a74507b103d9fe4aba9fdaca6af4dc85f99929eee44217213107429123c6"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.8?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.17?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
@@ -239,18 +239,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.11?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.20?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/internal/configsources",
-      "version": "v1.5.11",
+      "version": "v1.5.20",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2d3c47489febc1315f697aa2e6694a28724e5beb21141f8743b36b09ae0e438f"
+          "content": "2567d56902420d94fd15a94c8d78b92d850017e6d84cc3948c0e712f5e782ce9"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.11?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.20?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/internal/configsources",
@@ -275,18 +275,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.11?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.20?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
-      "version": "v2.8.11",
+      "version": "v2.8.20",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0c650cd32ced237673e6478fba54ff98c3ff8156451934c849488272a490b53d"
+          "content": "eb0d7f220090d5cd59e8ca8277ced215d06b9ccdb7ad9b5331ad25e562daacd9"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.11?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.20?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/internal/endpoints",
@@ -311,18 +311,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.11?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.20?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/internal/v4a",
-      "version": "v1.5.11",
+      "version": "v1.5.20",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "90e1c2c20585c9faf3f46aa725cb7c927430ec0a72977c471fe3869e899eefbb"
+          "content": "cd7400c21462c9c1c961193bd1a0d5ab9fb56806b4ec6156e8c301c8d28e99f6"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.11?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.20?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/internal/v4a",
@@ -347,18 +347,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/cloudtrail@v1.65.11?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/cloudtrail@v1.67.3?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/service/cloudtrail",
-      "version": "v1.65.11",
+      "version": "v1.67.3",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3c53bad163670e052aa13b6c7249fea9152bcc9c4aface754517fa8ec9d045b3"
+          "content": "1df3411c0b4424c2b5c5d858614968c2243733d1a5b3e72bbbb241deda237f77"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/cloudtrail@v1.65.11?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/cloudtrail@v1.67.3?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/service/cloudtrail",
@@ -383,18 +383,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/iam@v1.64.9?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/iam@v1.72.3?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/service/iam",
-      "version": "v1.64.9",
+      "version": "v1.72.3",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a721fc4ceae40c18eeb118412bae596d1e81338e0d4a71134bd1667edcef5d2d"
+          "content": "9f7a548bc3fa26cac4da2295e08115add19e4292596ac2170e8ba411283ef8f9"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/iam@v1.64.9?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/iam@v1.72.3?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/service/iam",
@@ -419,18 +419,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.24?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.32?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
-      "version": "v1.13.24",
+      "version": "v1.13.32",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8c6cc78dcda30f1d3c4638b525306d331b975031bb9ae4c4c3e131617a85ccf8"
+          "content": "53383d87ee145bea143c1e18f9310527fff51663f07c854260b413eba1c0d2f1"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.24?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.32?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
@@ -455,18 +455,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.11?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.20?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
-      "version": "v1.14.11",
+      "version": "v1.14.20",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3ceed3c78e3779c308d349c8c43ad3f7d0d571b78c050e8152d2650cc467636e"
+          "content": "ef26b448e4e7dd38f9297e3cff70d0b7e6eb44b9f5ccfc0f9b05c5db067eb0d3"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.11?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.20?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
@@ -491,18 +491,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/kms@v1.62.5?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/kms@v1.66.0?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/service/kms",
-      "version": "v1.62.5",
+      "version": "v1.66.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ccb0ca5693d1f346b3987806f911e042bf7119b90778c15769adcc7b4191f55b"
+          "content": "72256ae9c3340d6b5a41a49db4e101ac0fb412c0227bcc4c391247ca21cf00af"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/kms@v1.62.5?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/kms@v1.66.0?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/service/kms",
@@ -527,18 +527,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@v1.12.4?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@v1.16.3?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/service/signin",
-      "version": "v1.12.4",
+      "version": "v1.16.3",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ba8f38bba7fa61ab45381c24dc328cf93a2a815101d1c0e31d02ec7eb466e380"
+          "content": "3f0ba713a734c69a8da621cca60f96b535d74086c526ca41d32ad257e1db5fae"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@v1.12.4?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@v1.16.3?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/service/signin",
@@ -563,18 +563,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@v1.39.4?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@v1.41.3?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/service/sso",
-      "version": "v1.39.4",
+      "version": "v1.41.3",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a90f7b5eaae5146451861adc0db7aa51579ecda9a8d5ad45ee51f81dccd4ec40"
+          "content": "ea89d4fe00555c15f365929f3930da3dc282d93ebce73b2c3cd45d51b921a2d7"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@v1.39.4?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@v1.41.3?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/service/sso",
@@ -599,18 +599,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.44.4?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.46.3?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
-      "version": "v1.44.4",
+      "version": "v1.46.3",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b5bb0bf7e2fed52943d96fbd4632fbc03f5956cc5e97b4177509485ade6d122f"
+          "content": "abdb3d74d04bace6dd6a27ed112ad0c719e4d35a7a9031efec9ce245a1ebe1bb"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.44.4?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.46.3?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/service/ssooidc",
@@ -635,18 +635,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.51.9?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.57.3?type=module",
       "type": "library",
       "name": "github.com/aws/aws-sdk-go-v2/service/sts",
-      "version": "v1.51.9",
+      "version": "v1.57.3",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b281bff1805ccc42707242be7b81cbb744737e4be8a46add06399b8211bdf427"
+          "content": "51d715be4bb2982f7f749ed25a386bc7a62dbfc019b7885e59ae48db6bd72f44"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.51.9?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.57.3?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/aws-sdk-go-v2/service/sts",
@@ -671,18 +671,18 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module",
+      "bom-ref": "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module",
       "type": "library",
       "name": "github.com/aws/smithy-go",
-      "version": "v1.28.8",
+      "version": "v1.32.1",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "68499d02aee0542a060a7bdfd4d9c42e5bb723a0ff9e1aab0b7db51721624244"
+          "content": "2493cc9b7e639be31889ef54daa058ce267221a010b73e49086dc6f1ffc293fa"
         }
       ],
-      "purl": "pkg:golang/github.com/aws/smithy-go@v1.28.8?goarch=arm64&goos=darwin&type=module",
+      "purl": "pkg:golang/github.com/aws/smithy-go@v1.32.1?goarch=arm64&goos=darwin&type=module",
       "externalReferences": [
         {
           "url": "https://github.com/aws/smithy-go",
@@ -709,168 +709,168 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:golang/github.com/crossbearing/crossbearing@v0.0.0-20261111050550-ec33083e8e96?type=module#cmd/crossbearing",
+      "ref": "pkg:golang/github.com/crossbearing/crossbearing@v0.0.0-20261214215859-a090bf4cf49d?type=module#cmd/crossbearing",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/config@v1.33.16?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@v1.20.16?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/cloudtrail@v1.65.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/iam@v1.64.9?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/kms@v1.62.5?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.51.9?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/config@v1.34.3?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@v1.22.3?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/cloudtrail@v1.67.3?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/iam@v1.72.3?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/kms@v1.66.0?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.57.3?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@v1.33.16?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@v1.34.3?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@v1.20.16?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.8?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.24?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@v1.12.4?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@v1.39.4?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.44.4?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.51.9?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@v1.22.3?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.17?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.32?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@v1.16.3?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@v1.41.3?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.46.3?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.57.3?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@v1.20.16?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@v1.22.3?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.8?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.24?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@v1.12.4?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@v1.39.4?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.44.4?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.51.9?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.17?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.32?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@v1.16.3?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@v1.41.3?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.46.3?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.57.3?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.8?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.17?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.11?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.20?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.11?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.20?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.11?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.20?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/cloudtrail@v1.65.11?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/cloudtrail@v1.67.3?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.11?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.20?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/iam@v1.64.9?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/iam@v1.72.3?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.11?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.20?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.24?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.32?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.11?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.20?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/kms@v1.62.5?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/kms@v1.66.0?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.11?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.20?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@v1.12.4?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@v1.16.3?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.11?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.20?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@v1.39.4?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@v1.41.3?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.11?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.20?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.44.4?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.46.3?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.11?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.20?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.51.9?type=module",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.57.3?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.8?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.11?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.24?type=module",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.11?type=module",
-        "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.20?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.32?type=module",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.20?type=module",
+        "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/aws/smithy-go@v1.28.8?type=module"
+      "ref": "pkg:golang/github.com/aws/smithy-go@v1.32.1?type=module"
     }
   ]
 }
